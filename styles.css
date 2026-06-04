@@ -998,302 +998,71 @@ h3 {
 .joint-venture-points {
   display: grid;
   gap: 0.85rem;
-  margin-top: 1.5rem;
 }
 
-.joint-venture-points span {
-  padding: 1rem 1.1rem;
-  border-radius: 18px;
-  border: 1px solid rgba(159, 24, 38, 0.1);
-  background: rgba(159, 24, 38, 0.05);
-  color: var(--text);
-}
+/* ================================= */
+/* RESPONSIVE DESIGN BREAKPOINTS     */
+/* ================================= */
 
-.joint-venture-form {
-  display: grid;
-  gap: 1rem;
-  padding: 1.8rem;
-  border: 1px solid var(--line);
-  border-radius: 28px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 245, 0.88) 100%);
-  box-shadow: var(--shadow);
-}
-
-.joint-venture-form h3,
-.joint-venture-form p {
-  margin-top: 0;
-}
-
-.joint-venture-form label {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.joint-venture-form span {
-  font-weight: 700;
-  color: var(--text);
-}
-
-.joint-venture-form input,
-.joint-venture-form textarea {
-  width: 100%;
-  padding: 0.95rem 1rem;
-  border: 1px solid rgba(159, 24, 38, 0.14);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.92);
-  font: inherit;
-  color: var(--text);
-}
-
-.joint-venture-form textarea {
-  resize: vertical;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay {
-  transition-delay: 0.12s;
-}
-
-.reveal-delay-2 {
-  transition-delay: 0.24s;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scaleX(0.6);
-    opacity: 0.45;
-  }
-  50% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-}
-
-@keyframes loaderLogoCycle {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.88);
-  }
-  16% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  78% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(0, -10px, 0) scale(0.98);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-shell,
-  .page-loader,
-  .topbar,
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-
+/* Tablet: 1024px and below */
 @media (max-width: 1024px) {
-  .hero-grid,
-  .section-grid,
-  .contact-grid,
-  .page-hero-grid {
-    grid-template-columns: 1fr;
-  }
-
   .stats-grid,
   .projects-grid,
-  .services-grid,
-  .why-list,
-  .method-steps,
-  .method-steps-wide {
+  .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero {
-    padding-top: 3rem;
-  }
-
-  .hero-grid {
-    min-height: auto;
-  }
-
-  .hero-banner,
-  .hero-banner-content {
-    min-height: auto;
-  }
-
-  .page-hero-grid {
-    min-height: auto;
-  }
-
-  .feature-band,
-  .cta-panel,
-  .section-head-row,
-  .footer-inner {
-    flex-direction: column;
-    align-items: start;
-  }
-
-  .hero-floating-card {
-    margin-top: -5rem;
-  }
-
-  .cta-copy {
-    margin-left: 0;
-    max-width: none;
+  .section-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
 
   .joint-venture-grid {
     grid-template-columns: 1fr;
   }
+
+  .page-hero-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media (max-width: 760px) {
-  .topbar {
-    padding: 0.45rem 0;
-  }
-
-  .topbar-inner {
-    width: calc(100% - 1rem);
-    min-height: 4.5rem;
-  }
-
+/* Mobile: 768px and below */
+@media (max-width: 768px) {
   .nav-toggle {
-    display: inline-block;
-    z-index: 30;
-  }
-
-  .nav-toggle[aria-expanded="true"] span:first-child {
-    transform: translateY(6px) rotate(45deg);
-  }
-
-  .nav-toggle[aria-expanded="true"] span:last-child {
-    transform: translateY(-3px) rotate(-45deg);
+    display: block;
   }
 
   .site-nav {
-    position: fixed;
-    inset: 5rem 1rem auto;
-    display: grid;
-    gap: 0.8rem;
-    padding: 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: 1.5rem;
-    background: rgba(255, 251, 251, 0.98);
-    box-shadow: var(--shadow);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-12px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: rgba(255, 250, 249, 0.98);
+    padding: 1rem 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+    z-index: 19;
   }
 
   .site-nav.is-open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
+    max-height: 500px;
   }
 
-  .site-nav a.is-active::after {
+  .site-nav a {
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid rgba(159, 24, 38, 0.08);
+    font-size: 0.9rem;
+  }
+
+  .nav-cta {
     display: none;
-  }
-
-  .hero,
-  .page-hero,
-  .section {
-    padding: 4.2rem 0;
-  }
-
-  .hero {
-    padding-top: 0;
-  }
-
-  .brand-logo {
-    max-width: 180px;
-    max-height: 54px;
-  }
-
-  .chat-widget {
-    right: 1rem;
-    bottom: 5.25rem;
-  }
-
-  .whatsapp-float {
-    right: 1rem;
-    bottom: 1rem;
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-
-  .chat-toggle {
-    width: 3.5rem;
-    height: 3.5rem;
-  }
-
-  .loader-logo {
-    width: min(100%, 7rem);
-  }
-
-  .page-hero-copy {
-    max-width: none;
-  }
-
-  h1 {
-    font-size: clamp(2.8rem, 14vw, 4.2rem);
-  }
-
-  .hero-card {
-    position: relative;
-    top: auto;
-    left: auto;
-    bottom: auto;
-    max-width: none;
-  }
-
-  .hero-banner {
-    min-height: 28rem;
-    border-bottom-left-radius: 28px;
-    border-bottom-right-radius: 28px;
-  }
-
-  .hero-banner-content {
-    min-height: 28rem;
-    padding-top: 6rem;
-    padding-bottom: 3rem;
-  }
-
-  .hero-copy-banner {
-    max-width: none;
-  }
-
-  .hero-floating-card {
-    margin-top: -1rem;
-  }
-
-  .hero-card-banner {
-    max-width: none;
-    margin-right: 0;
   }
 
   .stats-grid,
@@ -1305,7 +1074,379 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .footer-grid {
+  .feature-band,
+  .cta-panel {
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .cta-panel {
+    padding: 1.5rem;
+  }
+
+  .section-head-row {
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.3rem);
+    max-width: 10ch;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  .hero-banner {
+    min-height: min(60vh, 30rem);
+    border-bottom-left-radius: 28px;
+    border-bottom-right-radius: 28px;
+  }
+
+  .hero-banner-content {
+    min-height: min(60vh, 30rem);
+    padding-bottom: 3rem;
+    padding-top: 2rem;
+  }
+
+  .hero-copy-banner {
+    max-width: 100%;
+  }
+
+  .hero-copy-banner h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    max-width: 100%;
+  }
+
+  .hero-floating-card {
+    margin-top: -3rem;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .hero-card-banner {
+    margin-right: 0;
+    max-width: 100%;
+  }
+
+  .hero-grid {
     grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .page-hero {
+    padding: 3rem 0;
+  }
+
+  .hero {
+    padding: 2rem 0;
+  }
+
+  .section {
+    padding: 3rem 0;
+  }
+
+  .button,
+  .cta-button {
+    min-height: 2.9rem;
+    padding: 0.75rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .cta-button {
+    min-width: auto;
+    min-height: 3rem;
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .button {
+    width: 100%;
+  }
+
+  .footer-grid {
+    gap: 1.5rem;
+  }
+
+  .footer-logo {
+    width: min(200px, 100%);
+  }
+
+  .footer-column h3 {
+    font-size: 1rem;
+  }
+
+  .brand-logo {
+    max-width: min(200px, 35vw);
+    max-height: 56px;
+  }
+
+  .topbar-inner {
+    min-height: 4.5rem;
+  }
+
+  .chat-widget {
+    right: 0.75rem;
+    bottom: 5.5rem;
+  }
+
+  .whatsapp-float {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.5rem;
+  }
+
+  .chat-toggle {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Small Mobile: 480px and below */
+@media (max-width: 480px) {
+  :root {
+    --wrap: min(100%, calc(100% - 1rem));
+  }
+
+  .wrap {
+    width: var(--wrap);
+  }
+
+  .topbar-inner {
+    width: 100%;
+    min-height: 4rem;
+  }
+
+  .brand-logo {
+    max-width: 140px;
+    max-height: 44px;
+  }
+
+  .nav-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 8px;
+  }
+
+  .nav-toggle span {
+    width: 1rem;
+    height: 1.5px;
+    margin: 0.25rem auto;
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    max-width: 100%;
+  }
+
+  h2 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    margin-bottom: 0.8rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .eyebrow,
+  .project-status,
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+  }
+
+  .button {
+    min-height: 2.7rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+    border-radius: 24px;
+  }
+
+  .cta-button {
+    min-height: 2.7rem;
+    padding: 0.65rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .hero-banner {
+    min-height: min(50vh, 24rem);
+  }
+
+  .hero-banner-content {
+    min-height: min(50vh, 24rem);
+    padding-bottom: 2rem;
+    padding-top: 1.5rem;
+  }
+
+  .hero-floating-card {
+    margin-top: -2rem;
+    padding: 0 0.5rem;
+  }
+
+  .stat-card,
+  .project-card,
+  .service-card,
+  .method-step,
+  .why-item,
+  .contact-card,
+  .page-card {
+    padding: 1.25rem;
+  }
+
+  .project-card::before,
+  .service-card::before,
+  .method-step::before,
+  .why-item::before,
+  .page-card::before {
+    inset: auto 1.25rem 0;
+  }
+
+  .feature-band,
+  .cta-panel {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+
+  .section {
+    padding: 2rem 0;
+  }
+
+  .hero,
+  .page-hero {
+    padding: 1.5rem 0;
+  }
+
+  .hero-text,
+  .section-copy p,
+  .section-lead,
+  .contact-copy p,
+  .project-card p,
+  .service-card p,
+  .method-step p,
+  .why-item p,
+  .site-footer p,
+  .page-card p,
+  .stat-card span {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .footer-grid {
+    gap: 1.25rem;
+  }
+
+  .footer-column h3 {
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-column a,
+  .footer-contact p,
+  .footer-quote-row span {
+    font-size: 0.9rem;
+  }
+
+  .footer-socials a {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1rem;
+  }
+
+  .joint-venture-points {
+    gap: 0.7rem;
+  }
+
+  .chat-widget {
+    right: 0.5rem;
+    bottom: 5rem;
+  }
+
+  .whatsapp-float {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.3rem;
+  }
+
+  .chat-toggle {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .chat-panel {
+    width: calc(100vw - 1rem);
+    padding: 1rem;
+  }
+
+  .chat-panel h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .chat-panel p {
+    font-size: 0.9rem;
+  }
+
+  .chat-panel a {
+    min-height: 2.6rem;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .section-lead {
+    max-width: 100%;
+  }
+
+  .cta-copy h2 {
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+  }
+
+  .hero-card {
+    max-width: 100%;
+    padding: 1.25rem;
+  }
+
+  .hero-card li {
+    padding: 0.75rem 0;
+  }
+
+  .project-meta {
+    gap: 0.6rem;
+  }
+
+  .project-meta span {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .stat-card strong {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .method-step span {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 0.9rem;
   }
 }
